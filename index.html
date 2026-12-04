@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santaleloganta · Secret Santa for friends</title>
+  <meta name="description" content="Santaleloganta – a private, no-login Secret Santa draw for friends. Add names, set a budget, share private links." />
+  <meta name="theme-color" content="#070b1c" />
+  <meta property="og:title" content="Santaleloganta · Secret Santa for friends" />
+  <meta property="og:description" content="Gift a little mystery this season. Private links, no login, no server." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg__stars"></div>
+    <div class="bg__blob bg__blob--1"></div>
+    <div class="bg__blob bg__blob--2"></div>
+    <div class="bg__blob bg__blob--3"></div>
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <!-- ================= NAV ================= -->
+    <header class="nav">
+      <div class="container nav__inner">
+        <a class="brand" href="index.html">
+          <span class="brand__logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+          </span>
+          <span class="brand__name">Santale<span>loganta</span></span>
+        </a>
+        <nav class="nav__links">
+          <a class="nav__link" href="#how" data-i18n="nav_how">How it works</a>
+          <a class="nav__link" href="#create" data-i18n="nav_start">Start a game</a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang-btn="en">EN</button>
+            <button type="button" data-lang-btn="kn">ಕನ್ನಡ</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="eyebrow" data-i18n="hero_kicker">Secret Santa for friends</span>
+          <h1 class="hero__title">
+            <span data-i18n="hero_title_1">Gift a little</span><br />
+            <em class="gradient-text" data-i18n="hero_title_2">mystery</em><br />
+            <span data-i18n="hero_title_3">this season</span>
+          </h1>
+          <p class="lead" data-i18n="hero_sub">Add your friends, set a budget, and let Santaleloganta draw names in secret. Every friend gets a private link — nobody else sees who got whom.</p>
+          <div class="hero__actions">
+            <a href="#create" class="btn btn--primary btn--glow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+              <span data-i18n="hero_cta">Create your game</span>
+            </a>
+            <a href="#how" class="btn btn--ghost" data-i18n="hero_cta2">See how it works</a>
+          </div>
+          <div class="hero__stats">
+            <span data-i18n="hero_stat_1">No login</span>
+            <span data-i18n="hero_stat_2">No server</span>
+            <span data-i18n="hero_stat_3">100% private</span>
+          </div>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <span class="orb orb--1"></span><span class="orb orb--2"></span><span class="orb orb--3"></span><span class="orb orb--4"></span>
+          <div class="gift-scene">
+            <div class="gift" id="heroGift">
+              <div class="gift__glow"></div>
+              <div class="gift__light"></div>
+              <div class="gift__bow"></div>
+              <div class="gift__knot"></div>
+              <div class="gift__lid"></div>
+              <div class="gift__box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WIZARD ================= -->
+    <section class="section" id="create">
+      <div class="container">
+        <div class="card wizard" data-reveal>
+          <div class="steps" id="steps">
+            <div class="step is-active" data-step="1">
+              <div class="step__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+              <span data-i18n="step_1">Event</span>
+            </div>
+            <div class="step" data-step="2">
+              <div class="step__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              <span data-i18n="step_2">Friends</span>
+            </div>
+            <div class="step" data-step="3">
+              <div class="step__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></div>
+              <span data-i18n="step_3">Rules</span>
+            </div>
+            <div class="step" data-step="4">
+              <div class="step__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div>
+              <span data-i18n="step_4">Draw</span>
+            </div>
+          </div>
+
+          <div class="panels">
+            <!-- STEP 1: EVENT -->
+            <div class="panel is-active" data-panel="1">
+              <div class="panel__head">
+                <h2 data-i18n="ev_title">Tell us about the event</h2>
+                <p data-i18n="ev_sub">These details will appear on everyone's reveal card.</p>
+              </div>
+              <div class="grid">
+                <div class="field">
+                  <label for="evName" data-i18n="ev_name">Event name</label>
+                  <input class="input" id="evName" type="text" maxlength="60" data-i18n-ph="ev_name_ph" />
+                </div>
+                <div class="grid grid--2">
+                  <div class="field">
+                    <label for="evBudget" data-i18n="ev_budget">Gift budget</label>
+                    <div class="input-group">
+                      <select class="select" id="evCurrency" aria-label="Currency">
+                        <option value="₹">₹</option><option value="$">$</option><option value="€">€</option><option value="£">£</option><option value="¥">¥</option><option value="د.إ">د.إ</option>
+                      </select>
+                      <input class="input" id="evBudget" type="number" min="0" step="1" inputmode="numeric" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="evDate" data-i18n="ev_date">Gift exchange date</label>
+                    <input class="input" id="evDate" type="date" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="evNotes" data-i18n="ev_notes">Message to everyone (optional)</label>
+                  <textarea class="textarea" id="evNotes" maxlength="300" data-i18n-ph="ev_notes_ph"></textarea>
+                </div>
+              </div>
+              <div class="error" id="err1"></div>
+              <div class="panel__foot">
+                <div class="left"><span class="save-indicator" id="saveInd" data-i18n="saved">Draft saved</span></div>
+                <button class="btn btn--primary" data-next>
+                  <span data-i18n="btn_next">Continue</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2: PARTICIPANTS -->
+            <div class="panel" data-panel="2">
+              <div class="panel__head">
+                <h2 data-i18n="pp_title">Who's playing?</h2>
+                <p data-i18n="pp_sub">Add at least 3 friends. Wishlists help Santas pick the perfect gift.</p>
+              </div>
+              <div class="people" id="people"></div>
+              <div class="people__actions">
+                <button class="btn btn--sm" id="addPerson">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                  <span data-i18n="pp_add">Add a friend</span>
+                </button>
+                <button class="btn btn--sm btn--ghost" id="toggleBulk">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                  <span data-i18n="pp_bulk">Paste names</span>
+                </button>
+                <span class="count-pill"><b id="countNum">0</b> <span id="countLbl"></span></span>
+              </div>
+              <div class="bulk" id="bulk">
+                <textarea class="textarea" id="bulkText" data-i18n-ph="pp_bulk_ph"></textarea>
+                <div><button class="btn btn--sm btn--primary" id="bulkAdd" data-i18n="pp_bulk_add">Add all</button></div>
+              </div>
+              <div class="error" id="err2"></div>
+              <div class="panel__foot">
+                <button class="btn btn--ghost" data-prev>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                  <span data-i18n="btn_back">Back</span>
+                </button>
+                <button class="btn btn--primary" data-next>
+                  <span data-i18n="btn_next">Continue</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3: EXCLUSIONS -->
+            <div class="panel" data-panel="3">
+              <div class="panel__head">
+                <h2 data-i18n="ex_title">Any exclusions?</h2>
+                <p data-i18n="ex_sub">Pick pairs who should NOT draw each other.</p>
+              </div>
+              <div class="excl-form">
+                <div class="field">
+                  <label data-i18n="ex_a">This person</label>
+                  <select class="select" id="exA"></select>
+                </div>
+                <div class="arrow">⇄</div>
+                <div class="field">
+                  <label data-i18n="ex_b">shouldn't draw</label>
+                  <select class="select" id="exB"></select>
+                </div>
+                <button class="btn btn--primary" id="addExcl" style="padding-block:14px">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                  <span data-i18n="ex_add">Add exclusion</span>
+                </button>
+              </div>
+              <div class="chips" id="chips"></div>
+              <div class="error" id="err3"></div>
+              <div class="panel__foot">
+                <button class="btn btn--ghost" data-prev>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                  <span data-i18n="btn_back">Back</span>
+                </button>
+                <button class="btn btn--primary" data-next>
+                  <span data-i18n="btn_next">Continue</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 4: DRAW -->
+            <div class="panel" data-panel="4">
+              <div id="drawStage" class="draw-stage">
+                <div class="panel__head" style="text-align:center">
+                  <h2 data-i18n="dr_title">Ready to draw?</h2>
+                  <p data-i18n="dr_sub">We'll shuffle names using secure randomness.</p>
+                </div>
+                <div class="summary-pill" id="summaryPill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                  <span id="summaryText"></span>
+                </div>
+                <div class="slot" id="slot" hidden><span id="slotName">…</span></div>
+                <button class="btn btn--red draw-big btn--glow" id="drawBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                  <span data-i18n="dr_button">Draw names</span>
+                </button>
+                <div class="error" id="err4"></div>
+                <div class="panel__foot" style="justify-content:flex-start">
+                  <button class="btn btn--ghost" data-prev>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                    <span data-i18n="btn_back">Back</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="results" id="results">
+                <div class="results__head">
+                  <h3 class="gradient-text" data-i18n="dr_done_title">The elves have spoken!</h3>
+                  <p data-i18n="dr_done_sub">Share each private link with the right friend.</p>
+                </div>
+                <div class="matches" id="matches"></div>
+                <div class="results__actions">
+                  <button class="btn btn--primary" id="copyAll">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span data-i18n="dr_copy_all">Copy all links</span>
+                  </button>
+                  <button class="btn" id="backup">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                    <span data-i18n="dr_backup">Download backup</span>
+                  </button>
+                  <button class="btn btn--ghost" id="redraw">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+                    <span data-i18n="dr_redraw">Redraw</span>
+                  </button>
+                  <button class="btn btn--ghost" id="restart">
+                    <span data-i18n="dr_restart">Start over</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section" id="how">
+      <div class="container">
+        <div data-reveal>
+          <span class="eyebrow" data-i18n="how_title">How it works</span>
+          <h2 style="font-size:clamp(30px,4.5vw,48px);margin-top:14px" data-i18n="how_sub">Three steps. Zero spoilers.</h2>
+        </div>
+        <div class="how-grid">
+          <div class="card how-card" data-reveal data-delay="1">
+            <div class="how-card__num">1</div>
+            <h3 data-i18n="how_1_t">Set up</h3>
+            <p data-i18n="how_1_d">Name the event, set a budget and add your friends with their wishlists.</p>
+          </div>
+          <div class="card how-card" data-reveal data-delay="2">
+            <div class="how-card__num">2</div>
+            <h3 data-i18n="how_2_t">Draw</h3>
+            <p data-i18n="how_2_d">One click shuffles names securely in your browser.</p>
+          </div>
+          <div class="card how-card" data-reveal data-delay="3">
+            <div class="how-card__num">3</div>
+            <h3 data-i18n="how_3_t">Share</h3>
+            <p data-i18n="how_3_d">Each friend gets a unique link.</p>
+          </div>
+        </div>
+        <div class="privacy-note" data-reveal>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <p data-i18n="how_privacy">Everything happens in your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span><strong data-site-name>Santaleloganta</strong> · <span data-i18n="footer_made">Made with ❤ for friends who love surprises</span></span>
+        <a href="#create" data-i18n="footer_create">Create your own game</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
